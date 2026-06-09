@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aarav Sharma | Student Portfolio</title>
+    <meta name="description" content="Professional portfolio of Aarav Sharma, showcasing academic excellence, GEMA club activities, and projects.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Light Theme Variables */
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Variables */
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary: #60a5fa;
+            --primary-hover: #93c5fd;
+            --secondary: #a78bfa;
+            --accent: #34d399;
+            --border-color: #334155;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(30, 41, 59, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-hover);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Reusable Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -10px;
+            left: 20%;
+            border-radius: 2px;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(59, 130, 246, 0.4);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding-bottom: 0.3rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* 1. Homepage Section */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 70px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.03) 0%, rgba(139, 92, 246, 0.03) 100%);
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .home-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+
+        .home-text {
+            flex: 1;
+        }
+
+        .greeting {
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .home-title {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .home-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .home-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: var(--surface-color);
+            padding: 1.5rem 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            min-width: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .stat-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .home-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .home-image img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+            margin: 0 auto;
+            border: 8px solid var(--surface-color);
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0% { 
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+                box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+            }
+            50% { 
+                border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+                box-shadow: 0 25px 50px rgba(139, 92, 246, 0.3);
+            }
+            100% { 
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+                box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+            }
+        }
+
+        /* 2. About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            margin-bottom: 0.2rem;
+            font-size: 1rem;
+        }
+
+        .info-text p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            background: #000;
+        }
+
+        .video-placeholder img {
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 0 10px rgba(59, 130, 246, 0.3);
+            transition: var(--transition);
+        }
+
+        .video-placeholder:hover .play-btn {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* 3. Academic Performance */
+        .academic-table-container {
+            overflow-x: auto;
+            background: var(--surface-color);
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.08));
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: var(--text-main);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background: rgba(59, 130, 246, 0.03);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .grade-a { 
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.25)); 
+            color: #059669;
+            border: 2px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .grade-b { 
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.25)); 
+            color: #2563eb;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .overall-score {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--surface-color);
+            padding: 3rem 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overall-score::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .circle-progress {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .circle-progress svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.2));
+        }
+        
+        .circle-bg {
+            fill: none;
+            stroke: var(--border-color);
+            stroke-width: 10;
+        }
+        
+        .circle-bar {
+            fill: none;
+            stroke: url(#gradient);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 2s ease-out;
+        }
+
+        .circle-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 4. GEMMA Clubs & 6. Projects */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-img {
+            height: 200px;
+            background-color: var(--border-color); /* Fallback */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .club-img-1 { background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80'); }
+        .club-img-2 { background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80'); }
+        .club-img-3 { background-image: url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=600&q=80'); }
+
+        .proj-img-1 { background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80'); }
+        .proj-img-2 { background-image: url('https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=600&q=80'); }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .card-meta i {
+            margin-right: 0.3rem;
+        }
+
+        .card-thumbnail {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 5. Competition Achievements (Timeline) */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--border-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+        }
+
+        .timeline-item.left { left: 0; }
+        .timeline-item.right { left: 50%; }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            right: -12px;
+            background: var(--surface-color);
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .timeline-item.right::after {
+            left: -12px;
+        }
+
+        .timeline-item.gold::after {
+            border-color: #FFD700;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .timeline-item.silver::after {
+            border-color: #C0C0C0;
+            background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+            box-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+        }
+
+        .timeline-item.bronze::after {
+            border-color: #CD7F32;
+            background: linear-gradient(135deg, #CD7F32, #B87333);
+            box-shadow: 0 0 10px rgba(205, 127, 50, 0.5);
+        }
+
+        .timeline-item.finalist::after {
+            border-color: #10b981;
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .timeline-item.participant::after {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .timeline-content {
+            padding: 2rem;
+            background: var(--surface-color);
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.12);
+        }
+
+        .timeline-date {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* 7. Certificates Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.15);
+            border-color: var(--primary);
+        }
+
+        .cert-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .cert-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-org {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-year {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: var(--radius);
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+        }
+
+        .lightbox-content .cert-icon {
+            font-size: 6rem;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: var(--text-muted);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .lightbox-close:hover {
+            background: var(--border-color);
+            color: var(--text-main);
+        }
+
+        /* 8. Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .skill-bar-bg {
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+            width: 0; /* Animated via JS */
+            transition: width 1.5s ease-out;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-content: flex-start;
+        }
+
+        .skill-tag {
+            padding: 0.6rem 1.2rem;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+        }
+
+        .skill-tag:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* 10. Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+            justify-content: center;
+        }
+
+        .testimonial-rating i {
+            color: #FFD700;
+            font-size: 1.1rem;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 3rem;
+            color: rgba(59, 130, 246, 0.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* 11. Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--surface-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-form {
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--surface-color) 0%, rgba(59, 130, 246, 0.03) 100%);
+            padding: 3rem 0 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Animations — elements are VISIBLE by default.
+           JS will add 'will-fade' to off-screen elements to opt them into animation.
+           This ensures above-the-fold content ALWAYS shows on page load. */
+        .animate-on-scroll {
+            opacity: 1;
+            transform: none;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        /* Off-screen elements get hidden by JS via .will-fade */
+        .animate-on-scroll.will-fade {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* When observer fires, .visible is added to reveal them */
+        .animate-on-scroll.will-fade.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .home-content, .about-grid, .skills-container, .contact-grid {
+                grid-template-columns: 1fr;
+                flex-direction: column-reverse;
+                gap: 3rem;
+            }
+            .home-content { flex-direction: column; text-align: center; }
+            .home-actions { justify-content: center; }
+            .stats-container { justify-content: center; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item.right { left: 0; }
+            .timeline-item::after { left: 21px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--surface-color);
+                flex-direction: column;
+                padding: 2rem 0;
+                box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+                border-bottom: 1px solid var(--border-color);
+                gap: 0;
+            }
+            .nav-links li { width: 100%; text-align: center; padding: 0.8rem 0; }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .home-title { font-size: 2.5rem; }
+            .about-info-cards { grid-template-columns: 1fr; }
+            .section-header h2 { font-size: 2rem; }
+            .contact-form { padding: 1.5rem; }
+            .stats-container { flex-direction: column; align-items: center; }
+            .stat-item { width: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Aarav.</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#clubs">Clubs</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#gallery">Certificates</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Homepage -->
+    <section id="home">
+        <div class="container home-content">
+            <div class="home-text animate-on-scroll">
+                <span class="greeting">Hello, I'm</span>
+                <h1 class="home-title">Aarav Sharma</h1>
+                <p style="color: var(--primary); font-weight: 600; margin-bottom: 0.5rem;">Grade 8 &nbsp;|&nbsp; Sunrise International School</p>
+                <p class="home-desc">"I am passionate about mathematics, coding, public speaking, and scientific innovation. Through GEMMA Clubs, I continuously develop my skills and participate in national and international competitions."</p>
+                <div class="home-actions">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#" class="btn btn-outline" download>Download Resume</a>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="92">0</div>
+                        <div class="stat-label">Overall %</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="5">0</div>
+                        <div class="stat-label">Clubs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="12">0</div>
+                        <div class="stat-label">Awards</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="8">0</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                </div>
+            </div>
+            <div class="home-image animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80" alt="Aarav Sharma - Student Photo">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About -->
+    <section id="about" style="background: var(--surface-color)">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>About Me</h2>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Get to know more about my background and goals.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-video animate-on-scroll">
+                    <div class="video-placeholder">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Video Thumbnail">
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                </div>
+                <div class="about-details animate-on-scroll">
+                    <h3>My Journey So Far</h3>
+                    <p>I am currently a Grade 8 student at Sunrise International School, Mumbai. My passion lies in mathematics, coding, and scientific innovation. Through my active participation in GEMMA Clubs, I've developed leadership skills and collaborated with peers on meaningful national and international initiatives.</p>
+                    
+                    <div class="about-info-cards">
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="info-text">
+                                <h4>School</h4>
+                                <p>Sunrise International School</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fas fa-rocket"></i></div>
+                            <div class="info-text">
+                                <h4>Career Goal</h4>
+                                <p>Aerospace Engineer</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fas fa-calendar-alt"></i></div>
+                            <div class="info-text">
+                                <h4>DOB</h4>
+                                <p>15 March, 2010</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fas fa-heart"></i></div>
+                            <div class="info-text">
+                                <h4>Hobbies</h4>
+                                <p>Coding, Chess, Robotics, Public Speaking</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="info-text">
+                                <h4>City / Country</h4>
+                                <p>Mumbai, India</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="info-text">
+                                <h4>Grade</h4>
+                                <p>Grade 8</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Academic Performance -->
+    <section id="academics">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Academic Performance</h2>
+            </div>
+            
+            <div class="overall-score animate-on-scroll">
+                <div class="circle-progress">
+                    <svg viewBox="0 0 160 160">
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="circle-bg" cx="80" cy="80" r="70"></circle>
+                        <circle class="circle-bar" cx="80" cy="80" r="70" id="progress-circle"></circle>
+                    </svg>
+                    <div class="circle-text">92%</div>
+                </div>
+                <h3>Overall Percentage: 92%</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Consistent academic excellence across all subjects.</p>
+            </div>
+
+            <div class="academic-table-container animate-on-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Term 1</th>
+                            <th>Term 2</th>
+                            <th>Final Grade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mathematics</td>
+                            <td>96%</td>
+                            <td>98%</td>
+                            <td>97%</td>
+                            <td><span class="grade-badge grade-a">A+</span></td>
+                        </tr>
+                        <tr>
+                            <td>Science</td>
+                            <td>90%</td>
+                            <td>92%</td>
+                            <td>91%</td>
+                            <td><span class="grade-badge grade-a">A</span></td>
+                        </tr>
+                        <tr>
+                            <td>English</td>
+                            <td>88%</td>
+                            <td>90%</td>
+                            <td>89%</td>
+                            <td><span class="grade-badge grade-a">A</span></td>
+                        </tr>
+                        <tr>
+                            <td>Computer Science</td>
+                            <td>98%</td>
+                            <td>100%</td>
+                            <td>99%</td>
+                            <td><span class="grade-badge grade-a">A+</span></td>
+                        </tr>
+                        <tr>
+                            <td>Social Studies</td>
+                            <td>82%</td>
+                            <td>85%</td>
+                            <td>83%</td>
+                            <td><span class="grade-badge grade-b">B+</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. GEMMA Clubs -->
+    <section id="clubs" style="background: var(--surface-color)">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>GEMMA Club Participation</h2>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Active member across 5 skill-building clubs at Sunrise International School.</p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card animate-on-scroll">
+                    <div class="card-img club-img-1">
+                        <span class="card-badge">2 Years</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🧮 Abacus Club</h3>
+                        <p class="card-desc">2 years of active participation. Achieved Level 5 certification and became a State-level finalist at the regional abacus championship.</p>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-img club-img-2">
+                        <span class="card-badge">3 Years</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">📐 Mathematics Club</h3>
+                        <p class="card-desc">Participated in Math Olympiad and problem-solving workshops. Secured national rank in inter-school mathematics competition.</p>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-img club-img-3">
+                        <span class="card-badge">1.5 Years</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">💻 Coding Club</h3>
+                        <p class="card-desc">Built 5 Scratch projects and participated in coding challenges. Completed introduction to Python and developed the Smart Irrigation project.</p>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-img club-img-1">
+                        <span class="card-badge">2 Years</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🎤 Public Speaking Club</h3>
+                        <p class="card-desc">School debate champion and Bronze Medal winner at the International Student Speaker Competition. Spoke on "The Future of AI in Education."</p>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-img club-img-2">
+                        <span class="card-badge">2 Years</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🔬 Science Club</h3>
+                        <p class="card-desc">Young Scientist Award Top 20 Finalist. Built the Smart Irrigation System and won the School Innovation Award at the annual science fair.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Competition Achievements -->
+    <section id="achievements">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Competition Achievements</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left gold animate-on-scroll">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2024 &nbsp;🥇</span>
+                        <h3>International Abacus Olympiad</h3>
+                        <p>Competed against 500+ students from 20 countries. Demonstrated exceptional mental math speed and accuracy.</p>
+                        <span style="background:rgba(255,215,0,0.2);color:#b8860b;padding:0.2rem 0.7rem;border-radius:20px;font-size:0.85rem;font-weight:600;">Gold Medal</span>
+                    </div>
+                </div>
+                <div class="timeline-item right silver animate-on-scroll">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2024 &nbsp;🥈</span>
+                        <h3>International Essay Writing Competition</h3>
+                        <p>Topic: "Technology for a Better Tomorrow." Selected among top finalists from over 30 participating countries.</p>
+                        <span style="background:rgba(192,192,192,0.2);color:#708090;padding:0.2rem 0.7rem;border-radius:20px;font-size:0.85rem;font-weight:600;">Silver Medal</span>
+                    </div>
+                </div>
+                <div class="timeline-item left finalist animate-on-scroll">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2023 &nbsp;🏅</span>
+                        <h3>Young Scientist Award</h3>
+                        <p>Presented the Smart Irrigation System project using soil moisture sensors to a national panel of scientists and judges.</p>
+                        <span style="background:rgba(16,185,129,0.15);color:#059669;padding:0.2rem 0.7rem;border-radius:20px;font-size:0.85rem;font-weight:600;">Top 20 Finalist</span>
+                    </div>
+                </div>
+                <div class="timeline-item right bronze animate-on-scroll">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2023 &nbsp;🥉</span>
+                        <h3>International Student Speaker Competition</h3>
+                        <p>Spoke on "The Future of AI in Education" in front of 300+ delegates from 15 countries. Awarded for exceptional delivery and content.</p>
+                        <span style="background:rgba(205,127,50,0.2);color:#8b4513;padding:0.2rem 0.7rem;border-radius:20px;font-size:0.85rem;font-weight:600;">Bronze Medal</span>
+                    </div>
+                </div>
+                <div class="timeline-item left participant animate-on-scroll">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2023 &nbsp;🎖️</span>
+                        <h3>International Painting Olympics</h3>
+                        <p>Theme: "Harmony of Cultures." Represented school on an international creative platform showcasing artistic talent.</p>
+                        <span style="background:rgba(59,130,246,0.1);color:var(--primary);padding:0.2rem 0.7rem;border-radius:20px;font-size:0.85rem;font-weight:600;">Participation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Project Showcase -->
+    <section id="projects" style="background: var(--surface-color)">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Project Showcase</h2>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Hands-on projects demonstrating real-world skills and creativity.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card animate-on-scroll">
+                    <div class="card-img proj-img-1">
+                        <span class="card-badge">Science Project</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🌱 Smart Irrigation System</h3>
+                        <p class="card-desc">Uses soil moisture sensors connected to Arduino to automatically activate watering only when needed — conserving up to 40% water usage. Presented at Young Scientist Award.</p>
+                        <span style="background:rgba(16,185,129,0.1);color:#059669;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.8rem;font-weight:600;">🏆 Won School Innovation Award</span>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-img proj-img-2">
+                        <span class="card-badge">Coding Project</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🎮 Temple Adventure (Scratch Game)</h3>
+                        <p class="card-desc">Designed in Scratch with multiple levels, enemy sprites, a scoring system, and power-ups. Features challenging gameplay with increasing difficulty. Over 200 plays on Scratch community.</p>
+                        <span style="background:rgba(139,92,246,0.1);color:#7c3aed;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.8rem;font-weight:600;">⭐ 200+ Community Plays</span>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-img club-img-3">
+                        <span class="card-badge">Web Project</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">🌍 Climate Change Awareness Website</h3>
+                        <p class="card-desc">Built using HTML &amp; CSS. An educational project covering climate change causes, effects, and solutions with interactive infographics and a pledge section.</p>
+                        <span style="background:rgba(59,130,246,0.1);color:var(--primary);padding:0.3rem 0.8rem;border-radius:20px;font-size:0.8rem;font-weight:600;">🌿 School Environment Award</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Certificates Gallery -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Certificates Gallery</h2>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Recognitions and awards earned through dedication</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(0)">
+                    <div class="cert-icon">🥇</div>
+                    <div class="cert-title">International Abacus Olympiad</div>
+                    <div class="cert-org">Gold Medal</div>
+                    <div class="cert-year">2024</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(1)">
+                    <div class="cert-icon">🥈</div>
+                    <div class="cert-title">Essay Writing Competition</div>
+                    <div class="cert-org">International Competition - Silver Medal</div>
+                    <div class="cert-year">2024</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(2)">
+                    <div class="cert-icon">🔬</div>
+                    <div class="cert-title">Young Scientist Award</div>
+                    <div class="cert-org">Top 20 Finalist</div>
+                    <div class="cert-year">2023</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(3)">
+                    <div class="cert-icon">🥉</div>
+                    <div class="cert-title">Student Speaker Competition</div>
+                    <div class="cert-org">International Level - Bronze Medal</div>
+                    <div class="cert-year">2023</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(4)">
+                    <div class="cert-icon">🎨</div>
+                    <div class="cert-title">International Painting Olympics</div>
+                    <div class="cert-org">Participation Certificate</div>
+                    <div class="cert-year">2023</div>
+                </div>
+                <div class="gallery-item animate-on-scroll" onclick="openLightbox(5)">
+                    <div class="cert-icon">🏆</div>
+                    <div class="cert-title">School Innovation Award</div>
+                    <div class="cert-org">Smart Irrigation Project</div>
+                    <div class="cert-year">2023</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-content" id="lightboxContent" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- 8. Skills -->
+    <section id="skills" style="background: var(--surface-color)">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>My Skills</h2>
+            </div>
+
+            <div class="skills-container">
+                <div class="technical-skills animate-on-scroll">
+                    <h3 style="margin-bottom: 0.5rem;">📚 Academic Skills</h3>
+                    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;">Core mental and analytical capabilities</p>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Mental Math (Abacus)</span><span>95%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Logical Reasoning</span><span>90%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Problem Solving</span><span>88%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88%"></div></div>
+                    </div>
+                    <br>
+                    <h3 style="margin-bottom: 0.5rem;">💻 Technical Skills</h3>
+                    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;">Tools and technologies I work with</p>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Scratch Programming</span><span>90%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>HTML &amp; CSS</span><span>75%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="75%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Canva Design</span><span>85%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>PowerPoint Presentations</span><span>92%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="92%"></div></div>
+                    </div>
+                </div>
+
+                <div class="soft-skills animate-on-scroll">
+                    <h3 style="margin-bottom: 0.5rem;">🤝 Soft Skills</h3>
+                    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;">Interpersonal and leadership abilities</p>
+                    <div class="tag-cloud">
+                        <span class="skill-tag">👑 Leadership</span>
+                        <span class="skill-tag">🤝 Teamwork</span>
+                        <span class="skill-tag">🎤 Public Speaking</span>
+                        <span class="skill-tag">🎨 Creativity</span>
+                        <span class="skill-tag">⏱️ Time Management</span>
+                        <span class="skill-tag">🧠 Critical Thinking</span>
+                        <span class="skill-tag">🔍 Research</span>
+                        <span class="skill-tag">💡 Innovation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Blog -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Student Blog</h2>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Sharing my experiences, learnings, and reflections.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <div class="card-thumbnail">🧮</div>
+                        <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600;">ABACUS &amp; MATH</span>
+                        <h3 class="card-title" style="margin-top: 0.5rem;">How Abacus Improved My Mental Math Skills</h3>
+                        <div class="card-meta">
+                            <span><i class="far fa-calendar"></i>March 2024</span>
+                            <span><i class="far fa-clock"></i>5 min read</span>
+                        </div>
+                        <p class="card-desc">When I first joined the Abacus Club in Grade 6, I could barely calculate two-digit multiplications in my head. Two years later, I can solve five-digit additions in under 3 seconds. Here's how the abacus transformed my relationship with numbers and gave me a competitive edge in the Math Olympiad.</p>
+                        <a href="#" style="font-weight: 600; font-size: 0.9rem;">Read More <i class="fas fa-arrow-right" style="font-size: 0.8rem; margin-left: 5px;"></i></a>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <div class="card-thumbnail">🎤</div>
+                        <span style="color: var(--secondary); font-size: 0.85rem; font-weight: 600;">PUBLIC SPEAKING</span>
+                        <h3 class="card-title" style="margin-top: 0.5rem;">My Experience at the International Student Speaker Competition</h3>
+                        <div class="card-meta">
+                            <span><i class="far fa-calendar"></i>January 2024</span>
+                            <span><i class="far fa-clock"></i>7 min read</span>
+                        </div>
+                        <p class="card-desc">Standing in front of 300 students from 15 countries, microphone in hand, heart pounding — this was the moment I had prepared six months for. Speaking on "The Future of AI in Education" at the International Student Speaker Competition taught me that confidence is built one word at a time.</p>
+                        <a href="#" style="font-weight: 600; font-size: 0.9rem;">Read More <i class="fas fa-arrow-right" style="font-size: 0.8rem; margin-left: 5px;"></i></a>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <div class="card-thumbnail">💻</div>
+                        <span style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">TECHNOLOGY &amp; FUTURE</span>
+                        <h3 class="card-title" style="margin-top: 0.5rem;">Why Coding is Important for Future Careers</h3>
+                        <div class="card-meta">
+                            <span><i class="far fa-calendar"></i>November 2023</span>
+                            <span><i class="far fa-clock"></i>6 min read</span>
+                        </div>
+                        <p class="card-desc">In 2030, over 85 million jobs will require digital literacy. I started coding at age 12 with Scratch and it opened doors I never imagined. Whether you want to be a doctor, architect, or artist — coding teaches you to think logically and solve problems creatively. Here's why every student should start today.</p>
+                        <a href="#" style="font-weight: 600; font-size: 0.9rem;">Read More <i class="fas fa-arrow-right" style="font-size: 0.8rem; margin-left: 5px;"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Testimonials -->
+    <section id="testimonials" style="background: var(--surface-color)">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Recommendations</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Aarav consistently demonstrates curiosity, discipline, and leadership in every activity. He goes beyond the curriculum to explore, question, and innovate — a true model student who inspires those around him."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PM</div>
+                        <div>
+                            <h4 style="margin-bottom: 0; font-size: 1rem;">Mrs. Priya Mehta</h4>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">Mathematics Teacher, Sunrise International School</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The GEMMA Clubs have significantly improved his confidence and problem-solving abilities. I have seen Aarav grow from a shy child into a confident young leader who inspires others with his dedication and enthusiasm."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div>
+                            <h4 style="margin-bottom: 0; font-size: 1rem;">Mr. Rajesh Sharma</h4>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">Parent</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Aarav is one of the most dedicated members of our Coding Club. His Smart Irrigation project was innovative, well-researched, and showed real-world thinking well beyond his age. A pleasure to mentor."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AN</div>
+                        <div>
+                            <h4 style="margin-bottom: 0; font-size: 1rem;">Mr. Arjun Nair</h4>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">GEMMA Club Coordinator</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Get In Touch</h2>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Feel free to reach out for collaborations or just a friendly hello.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h3 style="margin-bottom: 0.2rem; font-size: 1.1rem;">Email</h3>
+                            <a href="mailto:aarav.sharma@example.com" style="color: var(--text-muted);">aarav.sharma@example.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h3 style="margin-bottom: 0.2rem; font-size: 1.1rem;">Location</h3>
+                            <span style="color: var(--text-muted);">Mumbai, Maharashtra, India</span>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Social Profiles</h3>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form animate-on-scroll">
+                    <form onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#academics">Academics</a>
+                <a href="#clubs">Clubs</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-social">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem;">© 2026 Aarav Sharma · Sunrise International School · GEMMA Club Member</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Built for Student Portfolio Assignment</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Dark Mode Toggle
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        const icon = themeToggleBtn.querySelector('i');
+
+        // Check local storage for theme preference
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 3. Header Scroll Effect
+        const header = document.getElementById('header');
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+
+            // Show/hide scroll to top button
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top functionality
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 4. Scroll Animations (Intersection Observer)
+        // Use threshold:0 so ANY pixel of visibility triggers the animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // Trigger skill bars — use double rAF:
+                    // 1st rAF: lets browser process the .visible CSS paint
+                    // 2nd rAF: sets width AFTER the browser has committed the paint,
+                    //          so the CSS width transition actually fires smoothly
+                    if (entry.target.classList.contains('technical-skills') ||
+                        entry.target.classList.contains('skills-container')) {
+                        requestAnimationFrame(() => {
+                            requestAnimationFrame(() => {
+                                document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                                    bar.style.width = bar.getAttribute('data-width');
+                                });
+                            });
+                        });
+                    }
+
+                    // Trigger circle progress
+                    if (entry.target.classList.contains('overall-score')) {
+                        const circle = document.getElementById('progress-circle');
+                        const circumference = 440;
+                        const percentage = 92;
+                        const offset = circumference - (percentage / 100) * circumference;
+                        circle.style.strokeDashoffset = offset;
+                    }
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // KEY FIX: Inverted animation approach.
+        // Elements are visible by default. JS hides only OFF-screen elements,
+        // then the observer reveals them on scroll. This guarantees the hero
+        // section always shows regardless of timing.
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            const inViewport = rect.top < window.innerHeight && rect.bottom > 0;
+            if (!inViewport) {
+                // Hide this element — it's below the fold
+                el.classList.add('will-fade');
+                observer.observe(el);
+            }
+            // In-viewport elements: already visible, nothing to do
+        });
+
+        // Safety net: after 2 seconds, force ALL remaining hidden elements visible
+        setTimeout(() => {
+            document.querySelectorAll('.animate-on-scroll.will-fade:not(.visible)').forEach(el => {
+                el.classList.add('visible');
+            });
+        }, 2000);
+
+        // 5. Animated Number Counters
+        // Stats are always in viewport — run directly, no observer needed
+        function runCounters() {
+            document.querySelectorAll('.stat-number').forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'), 10);
+                const label = counter.nextElementSibling ? counter.nextElementSibling.textContent.trim() : '';
+                const suffix = label.includes('%') ? '%' : '+';
+                let current = 0;
+                const increment = Math.max(1, Math.ceil(target / 60)); // ~60 steps
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        counter.textContent = target + suffix;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = current;
+                    }
+                }, 20); // 20ms × 60 steps ≈ 1.2s animation
+            });
+        }
+        // Small delay so DOM is fully painted before counting starts
+        setTimeout(runCounters, 400);
+
+        // 6. Lightbox for Certificates
+        const lightbox = document.getElementById('lightbox');
+        const lightboxContent = document.getElementById('lightboxContent');
+        
+        const certificates = [
+            { icon: '🥇', title: 'International Abacus Olympiad', org: 'Gold Medal - Competed against 500+ students from 20 countries', year: '2024' },
+            { icon: '🥈', title: 'International Essay Writing Competition', org: 'Silver Medal - Topic: Technology for a Better Tomorrow', year: '2024' },
+            { icon: '🔬', title: 'Young Scientist Award', org: 'Top 20 Finalist - Smart Irrigation System Project', year: '2023' },
+            { icon: '🥉', title: 'International Student Speaker Competition', org: 'Bronze Medal - Spoke on "The Future of AI in Education"', year: '2023' },
+            { icon: '🎨', title: 'International Painting Olympics', org: 'Participation Certificate - Theme: Harmony of Cultures', year: '2023' },
+            { icon: '🏆', title: 'School Innovation Award', org: 'Winner - Smart Irrigation Project', year: '2023' }
+        ];
+
+        function openLightbox(index) {
+            const cert = certificates[index];
+            lightboxContent.innerHTML = `
+                <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+                <div class="cert-icon" style="font-size: 6rem; margin-bottom: 1.5rem;">${cert.icon}</div>
+                <div class="cert-title" style="font-size: 1.5rem; margin-bottom: 1rem;">${cert.title}</div>
+                <div class="cert-org" style="font-size: 1rem; margin-bottom: 1rem;">${cert.org}</div>
+                <div class="cert-year" style="font-size: 1rem;">${cert.year}</div>
+            `;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 7. Active Nav Link on Scroll
+        const sections = document.querySelectorAll('section[id]');
+        // NOTE: renamed to navItems to avoid re-declaring 'navLinks' (already declared above)
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        function updateActiveNav() {
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navItems.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav(); // Initial call
+
+    </script>
+</body>
+</html>
